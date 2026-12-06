@@ -93,7 +93,7 @@ app.post('/calls/:id/stage', async (req, res) => {
     console.log(`[Stage Logged] Call: ${id} | Stage: ${stage_number} | Outcome: ${what_happened}`);
     return res.status(200).json(savedStage);
   } catch (err) {
-    console.error(`[Error in /calls/${req.params.id}/stage]:`, err);
+    console.error("[Error in /calls/%s/stage]:", req.params.id, err);
     res.status(500).json({ error: err.message || 'Failed to save stage result' });
   }
 });
@@ -159,7 +159,7 @@ app.post('/calls/:id/close', async (req, res) => {
       summary
     });
   } catch (err) {
-    console.error(`[Error in /calls/${req.params.id}/close]:`, err);
+    console.error("[Error in /calls/%s/close]:", req.params.id, err);
     res.status(500).json({ error: err.message || 'Failed to close call' });
   }
 });
@@ -186,7 +186,7 @@ app.get('/calls/:id', async (req, res) => {
     }
     return res.status(200).json(call);
   } catch (err) {
-    console.error(`[Error in /calls/${req.params.id}]:`, err);
+    console.error("[Error in /calls/%s]:", req.params.id, err);
     res.status(500).json({ error: err.message || 'Failed to fetch call details' });
   }
 });
