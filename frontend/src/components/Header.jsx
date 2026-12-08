@@ -15,74 +15,57 @@ export default function Header({
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
-  return (
-    <header className="border-b border-zinc-200 bg-white sticky top-0 z-40">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-        
-        {/* Brand & Call Info */}
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="flex items-baseline gap-2">
-            <span className="font-semibold text-sm tracking-tight text-zinc-900">
-              Meridian
-            </span>
-            <span className="text-zinc-400 text-xs">·</span>
-            <span className="text-xs text-zinc-500 font-normal">call guide</span>
-          </div>
+  const tab = (name, label, extra = null) => (
+    <button
+      onClick={() => setActiveTab(name)}
+      aria-current={activeTab === name ? 'page' : undefined}
+      className={`h-14 px-1 border-b-[3px] text-base flex items-center gap-1.5 ${
+        activeTab === name
+          ? 'border-ink-900 text-ink-900 font-semibold'
+          : 'border-transparent text-ink-500 hover:text-ink-900'
+      }`}
+    >
+      {label}
+      {extra}
+    </button>
+  );
 
+  return (
+    <header className="bg-ink-900 text-white sticky top-0 z-40">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div className="flex items-baseline gap-3 min-w-0">
+          <span className="font-bold text-lg">Meridian call guide</span>
           {activeCall && (
-            <div className="hidden sm:flex items-center gap-1.5 text-xs text-zinc-600 pl-3 border-l border-zinc-200">
-              <span className="font-medium text-zinc-900">{activeCall.prospect_name}</span>
-              <span className="text-zinc-400">·</span>
-              <span className="text-zinc-500">{activeCall.company}</span>
-            </div>
+            <span className="hidden sm:inline text-base text-ink-300 truncate">
+              On a call with <span className="text-white font-medium">{activeCall.prospect_name}</span>, {activeCall.company}
+            </span>
           )}
         </div>
 
-        {/* Live Timer */}
-        {activeCall && (
-          <div className="font-mono text-xs font-medium text-zinc-700 bg-zinc-100 px-2.5 py-1 rounded-md border border-zinc-200">
-            {formatDuration(callDuration)}
-          </div>
-        )}
-
-        {/* Navigation Tabs */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center border border-zinc-200 rounded-lg p-0.5 bg-zinc-50 text-xs">
-            <button
-              onClick={() => setActiveTab('live')}
-              className={`px-3 py-1 rounded-md transition font-medium ${
-                activeTab === 'live'
-                  ? 'bg-white text-zinc-900 shadow-2xs'
-                  : 'text-zinc-500 hover:text-zinc-900'
-              }`}
-            >
-              Live call
-            </button>
-            <button
-              onClick={() => setActiveTab('past')}
-              className={`px-3 py-1 rounded-md transition font-medium flex items-center gap-1.5 ${
-                activeTab === 'past'
-                  ? 'bg-white text-zinc-900 shadow-2xs'
-                  : 'text-zinc-500 hover:text-zinc-900'
-              }`}
-            >
-              <span>Past calls</span>
-              {typeof callsCount === 'number' && (
-                <span className="text-[11px] text-zinc-400">{callsCount}</span>
-              )}
-            </button>
-          </div>
-
+        <div className="flex items-center gap-4">
+          {activeCall && (
+            <span className="text-lg font-semibold tabular-nums text-signal" aria-label="Call length">
+              {formatDuration(callDuration)}
+            </span>
+          )}
           {!activeCall && (
             <button
               onClick={onStartNewCall}
-              className="px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-lg transition"
+              className="px-4 py-1.5 bg-signal hover:bg-[#e8b43a] text-ink-900 text-base font-semibold rounded-md"
             >
               New call
             </button>
           )}
         </div>
+      </div>
 
+      <div className="bg-white border-b border-ink-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex gap-6 text-ink-900">
+          {tab('live', 'Live call')}
+          {tab('past', 'Past calls', typeof callsCount === 'number' && callsCount > 0 && (
+            <span className="text-sm text-ink-500">({callsCount})</span>
+          ))}
+        </div>
       </div>
     </header>
   );

@@ -180,7 +180,7 @@ export default function App() {
   const currentSavedStageData = completedStages[currentStageNumber];
 
   return (
-    <div className="min-h-screen bg-slate-100/70 text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-white text-ink-900 flex flex-col font-sans">
       
       {/* Top Header */}
       <Header
@@ -196,17 +196,17 @@ export default function App() {
 
       {/* Render Alert when sleeping (Free Tier UX) */}
       {backendHealth?.status === 'down' && !isBannerDismissed && (
-        <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-800 flex items-center justify-between">
+        <div className="bg-signal-soft border-b border-signal px-4 py-2 text-sm text-ink-900 flex items-center justify-between">
           <div className="max-w-4xl mx-auto w-full flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-ink-700 shrink-0" />
               <span className="font-medium">
-                Render backend is spinning up from idle state. Ready for demo calls in seconds.
+                Connecting to the server. The first request after a quiet spell can take up to a minute; you can start a call meanwhile.
               </span>
             </div>
             <button
               onClick={() => setIsBannerDismissed(true)}
-              className="text-amber-800 hover:text-black px-1.5 py-0.5 rounded text-[11px] font-bold"
+              className="text-ink-900 hover:text-black px-1.5 py-0.5 rounded text-xs font-bold"
               title="Dismiss notice"
             >
               ✕
@@ -239,36 +239,37 @@ export default function App() {
               onEndCall={handleOpenEndCall}
             />
           ) : (
-            /* Empty State: Prompt Caller to Start Call */
-            <div className="max-w-md mx-auto px-4 py-20 text-center space-y-6">
-              <div className="space-y-2">
-                <h2 className="text-2xl font-bold text-zinc-900 tracking-tight">
-                  Cold call guide
-                </h2>
-                <p className="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto">
-                  A screen that walks a caller through the 8 stages of a cold call: Opening → Purpose → Permission → Their business → Their need → Objection → Next step → Close.
-                </p>
-              </div>
-
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            /* No call yet */
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+              <h1 className="text-4xl font-bold text-ink-900 max-w-[18ch] leading-tight">
+                Keep this open while you make the call.
+              </h1>
+              <p className="text-lg text-ink-700 mt-4 max-w-[60ch] leading-relaxed">
+                It takes you through the eight stages of a cold call, shows what prospects usually say at each one,
+                and lets you log what happened with a tap. The prompts come from 100 real calls.
+              </p>
+              <ol className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-base text-ink-600">
+                {stages.map((s) => (
+                  <li key={s.stage_number}><span className="text-ink-400 mr-1.5">{s.stage_number}</span>{s.name}</li>
+                ))}
+              </ol>
+              <div className="mt-10 flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={() => setIsStartModalOpen(true)}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg transition shadow-2xs"
+                  className="px-6 py-3 bg-ink-900 hover:bg-ink-800 text-white text-base font-semibold rounded-md"
                 >
-                  Start call
+                  Start a call
                 </button>
                 <button
-                  onClick={() => {
-                    handleStartCall({
-                      prospect_name: 'Mr. Dhanchand',
-                      company: 'Dhanchand Chemicals'
-                    });
-                  }}
-                  className="w-full sm:w-auto px-4 py-2.5 bg-white hover:bg-zinc-50 text-zinc-800 text-xs font-semibold rounded-lg border border-zinc-300 transition"
+                  onClick={() => handleStartCall({ prospect_name: 'Mr. Dhanchand', company: 'Dhanchand Chemicals' })}
+                  className="px-6 py-3 bg-white hover:bg-ink-50 text-ink-900 text-base font-semibold rounded-md border-2 border-ink-200"
                 >
-                  Demo call (T095: Mr. Dhanchand)
+                  Try a demo call
                 </button>
               </div>
+              <p className="text-sm text-ink-500 mt-3">
+                The demo replays call T095 with Mr. Dhanchand, prefilled stage by stage.
+              </p>
             </div>
           )
         ) : (

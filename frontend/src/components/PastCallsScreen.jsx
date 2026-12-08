@@ -18,12 +18,12 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
 
   const getStageBadgeStyle = (stageNumber) => {
     if (stageNumber >= 7) {
-      return 'bg-emerald-50 text-emerald-800 border-emerald-200 font-bold';
+      return 'bg-signal-soft text-ink-900 border-signal font-bold';
     }
     if (stageNumber >= 4) {
-      return 'bg-zinc-100 text-zinc-800 border-zinc-200 font-semibold';
+      return 'bg-ink-100 text-ink-800 border-ink-200 font-semibold';
     }
-    return 'bg-amber-50 text-amber-800 border-amber-200 font-semibold';
+    return 'bg-signal-soft text-ink-900 border-signal font-semibold';
   };
 
   const formatDateHeader = (dateObj) => {
@@ -40,8 +40,8 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
       year: 'numeric'
     });
 
-    if (isToday) return `Today · ${formattedDate}`;
-    if (isYesterday) return `Yesterday · ${formattedDate}`;
+    if (isToday) return `Today, ${formattedDate}`;
+    if (isYesterday) return `Yesterday, ${formattedDate}`;
     return formattedDate;
   };
 
@@ -164,44 +164,44 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 space-y-6 text-zinc-900">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6 text-ink-900">
       
       {/* Header */}
-      <div className="flex items-baseline justify-between border-b border-zinc-200 pb-4">
+      <div className="flex items-baseline justify-between border-b border-ink-200 pb-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-zinc-900">
+          <h2 className="text-3xl font-bold text-ink-900">
             Past calls
           </h2>
-          <p className="text-xs text-zinc-500 mt-0.5">
-            Log of cold calls, stage reached, and synthesized prospect agreements.
+          <p className="text-sm text-ink-500 mt-0.5">
+            Every logged call with how far it got, the outcome and a one-line summary.
           </p>
         </div>
 
         <button
           onClick={onRefresh}
           disabled={isLoading}
-          className="text-xs text-zinc-500 hover:text-zinc-900 font-medium transition"
+          className="text-sm text-ink-500 hover:text-ink-900 font-medium transition"
         >
-          {isLoading ? 'refreshing...' : 'refresh list'}
+          {isLoading ? 'Refreshing…' : 'Refresh'}
         </button>
       </div>
 
       {/* Simple, Clean Filter & Search Bar */}
-      <div className="bg-zinc-50 border border-zinc-200 p-2.5 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-xs">
+      <div className="bg-ink-50 border border-ink-200 p-2.5 rounded-md flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-sm">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-ink-400 absolute left-2.5 top-1/2 -tranink-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search prospect, company, notes..."
-            className="w-full bg-white border border-zinc-200 focus:border-zinc-900 focus:outline-none rounded-lg pl-8 pr-7 py-1.5 text-xs text-zinc-900 placeholder-zinc-400 transition"
+            placeholder="Search name, company or summary"
+            className="w-full bg-white border border-ink-200 focus:border-ink-900 focus:outline-none rounded-lg pl-8 pr-7 py-1.5 text-sm text-ink-900 placeholder-ink-400 transition"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 p-0.5"
+              className="absolute right-2.5 top-1/2 -tranink-y-1/2 text-ink-400 hover:text-ink-600 p-0.5"
             >
               <X className="w-3 h-3" />
             </button>
@@ -212,9 +212,9 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
         <select
           value={dateFilter}
           onChange={(e) => setDateFilter(e.target.value)}
-          className="bg-white border border-zinc-200 focus:border-zinc-900 focus:outline-none rounded-lg px-2.5 py-1.5 text-xs text-zinc-700 font-medium cursor-pointer"
+          className="bg-white border border-ink-200 focus:border-ink-900 focus:outline-none rounded-lg px-2.5 py-1.5 text-sm text-ink-700 font-medium cursor-pointer"
         >
-          <option value="all">All Dates ({calls?.length || 0})</option>
+          <option value="all">All dates ({calls?.length || 0})</option>
           {availableDates.map((d) => (
             <option key={d.key} value={d.key}>
               {formatDateHeader(d.dateObj)}
@@ -226,9 +226,9 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
         <select
           value={stageFilter}
           onChange={(e) => setStageFilter(e.target.value)}
-          className="bg-white border border-zinc-200 focus:border-zinc-900 focus:outline-none rounded-lg px-2.5 py-1.5 text-xs text-zinc-700 font-medium cursor-pointer"
+          className="bg-white border border-ink-200 focus:border-ink-900 focus:outline-none rounded-lg px-2.5 py-1.5 text-sm text-ink-700 font-medium cursor-pointer"
         >
-          <option value="all">All Stages (1-8)</option>
+          <option value="all">All stages</option>
           {STAGES.map((s) => (
             <option key={s.stage_number} value={s.stage_number}>
               Stage {s.stage_number}: {s.name}
@@ -244,7 +244,7 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
               setDateFilter('all');
               setStageFilter('all');
             }}
-            className="text-xs font-semibold text-zinc-500 hover:text-zinc-900 px-2 py-1 transition whitespace-nowrap"
+            className="text-sm font-semibold text-ink-500 hover:text-ink-900 px-2 py-1 transition whitespace-nowrap"
           >
             Clear filters
           </button>
@@ -253,7 +253,7 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
 
       {/* Filter Stats Notice */}
       {isFiltered && (
-        <div className="flex items-center justify-between text-xs text-zinc-500 px-1">
+        <div className="flex items-center justify-between text-sm text-ink-500 px-1">
           <span>Showing {filteredCalls.length} matching {filteredCalls.length === 1 ? 'call' : 'calls'}</span>
           <button
             onClick={() => {
@@ -261,7 +261,7 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
               setDateFilter('all');
               setStageFilter('all');
             }}
-            className="text-zinc-400 hover:text-zinc-700 underline text-[11px]"
+            className="text-ink-400 hover:text-ink-700 underline text-xs"
           >
             Reset view
           </button>
@@ -270,19 +270,19 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
 
       {/* Empty State */}
       {(!calls || calls.length === 0) ? (
-        <div className="py-16 text-center text-xs text-zinc-400 border border-dashed border-zinc-200 rounded-xl">
-          No saved calls yet. Start your first call to see it recorded here.
+        <div className="py-16 text-center text-sm text-ink-400 border border-dashed border-ink-200 rounded-md">
+          No calls logged yet. End a call and it appears here with its summary.
         </div>
       ) : filteredCalls.length === 0 ? (
-        <div className="py-12 text-center text-xs text-zinc-500 border border-dashed border-zinc-200 rounded-xl space-y-2">
-          <p>No past calls match your search or filter criteria.</p>
+        <div className="py-12 text-center text-sm text-ink-500 border border-dashed border-ink-200 rounded-md space-y-2">
+          <p>No calls match. Try a shorter search or clear the filters.</p>
           <button
             onClick={() => {
               setSearchQuery('');
               setDateFilter('all');
               setStageFilter('all');
             }}
-            className="text-xs font-semibold text-zinc-900 underline"
+            className="text-sm font-semibold text-ink-900 underline"
           >
             Clear all filters
           </button>
@@ -295,12 +295,12 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
               
               {/* Date-wise Division Header */}
               <div className="flex items-center gap-3 pt-2">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 tracking-tight">
-                  <Calendar className="w-3.5 h-3.5 text-zinc-500" />
+                <div className="flex items-center gap-1.5 text-sm font-bold text-ink-900">
+                  <Calendar className="w-3.5 h-3.5 text-ink-500" />
                   <span>{formatDateHeader(group.dateObj)}</span>
                 </div>
-                <div className="h-px bg-zinc-200 flex-1" />
-                <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
+                <div className="h-px bg-ink-200 flex-1" />
+                <span className="text-xs font-semibold text-ink-400">
                   {group.totalCalls} {group.totalCalls === 1 ? 'call' : 'calls'}
                 </span>
               </div>
@@ -317,7 +317,7 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
                     <div
                       key={call.id}
                       onClick={() => toggleExpand(call.id)}
-                      className="bg-white border border-zinc-200 hover:border-zinc-300 rounded-xl p-4 transition cursor-pointer shadow-2xs space-y-2"
+                      className="bg-white border border-ink-200 hover:border-ink-300 rounded-md p-4 transition cursor-pointer  space-y-2"
                     >
                       {/* Top Row: Call Number in Descending Order + Prospect/Company + Stage Highlight */}
                       <div className="flex items-center justify-between gap-3">
@@ -325,53 +325,52 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
                           {/* Descending Call Number relative to the day */}
                           <span 
                             title={`Call #${call.dayNumber} of ${call.totalInDay} on this date`}
-                            className="font-mono text-xs font-bold text-zinc-700 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded shrink-0"
+                            className="font-mono text-sm font-bold text-ink-700 bg-ink-100 border border-ink-200 px-2 py-0.5 rounded shrink-0"
                           >
                             #{call.dayNumber}
                           </span>
 
-                          <h3 className="text-sm font-bold text-zinc-900 truncate">
+                          <h3 className="text-base font-bold text-ink-900 truncate">
                             {call.prospect_name}
-                            <span className="text-zinc-500 font-normal ml-1.5 text-xs">
-                              · {call.company}
+                            <span className="text-ink-500 font-normal ml-1.5 text-sm">
+                              {call.company}
                             </span>
                           </h3>
                         </div>
 
                         {/* Highlighted Stage Pill */}
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className={`text-[11px] px-2.5 py-0.5 rounded-full border ${getStageBadgeStyle(stageNum)}`}>
+                          <span className={`text-xs px-2.5 py-0.5 rounded-full border ${getStageBadgeStyle(stageNum)}`}>
                             Stage {stageNum}: {stageName}
                           </span>
                         </div>
                       </div>
 
                       {/* Middle Row: One-Line Summary */}
-                      <p className="text-xs text-zinc-800 leading-relaxed font-normal">
+                      <p className="text-sm text-ink-800 leading-relaxed font-normal">
                         {call.summary || 'Call concluded and logged.'}
                       </p>
 
                       {/* Bottom Row: Date/Time Highlight + Outcome */}
-                      <div className="flex items-center justify-between text-[11px] text-zinc-500 pt-1 border-t border-zinc-100">
+                      <div className="flex items-center justify-between text-xs text-ink-500 pt-1 border-t border-ink-100">
                         <div className="flex items-center gap-2 font-medium">
                           {/* Highlighted Time */}
-                          <span className="flex items-center gap-1 text-zinc-700 font-semibold bg-zinc-50 border border-zinc-200 px-1.5 py-0.5 rounded">
-                            <Clock className="w-3 h-3 text-zinc-400" />
+                          <span className="flex items-center gap-1 text-ink-700 font-semibold bg-ink-50 border border-ink-200 px-1.5 py-0.5 rounded">
+                            <Clock className="w-3 h-3 text-ink-400" />
                             <span>{formatCallTime(call.started_at)}</span>
                           </span>
 
                           {call.outcome && (
                             <>
-                              <span className="text-zinc-300">·</span>
-                              <span className="capitalize font-medium text-zinc-600">
+                              <span className="capitalize font-medium text-ink-600">
                                 {call.outcome.replace(/_/g, ' ')}
                               </span>
                             </>
                           )}
                         </div>
 
-                        <div className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-zinc-700">
-                          <span>{isExpanded ? 'Hide stages' : 'Stage audit'}</span>
+                        <div className="flex items-center gap-1 text-xs text-ink-400 hover:text-ink-700">
+                          <span>{isExpanded ? 'Hide stages' : 'Show stages'}</span>
                           {isExpanded ? (
                             <ChevronDown className="w-3 h-3" />
                           ) : (
@@ -382,24 +381,24 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
 
                       {/* Expandable Stage Audit Breakdown */}
                       {isExpanded && (
-                        <div className="mt-3 pt-3 border-t border-zinc-100 space-y-2 text-xs text-zinc-600">
-                          <div className="font-semibold text-zinc-800 text-[11px] uppercase tracking-wider">
-                            Full Stage Trail:
+                        <div className="mt-3 pt-3 border-t border-ink-100 space-y-2 text-sm text-ink-600">
+                          <div className="font-semibold text-ink-800 text-xs">
+                            Stage by stage
                           </div>
                           {fullCall?.stages && fullCall.stages.length > 0 ? (
-                            <div className="space-y-2 pl-2 border-l-2 border-zinc-200">
+                            <div className="space-y-2 pl-2 border-l-2 border-ink-200">
                               {fullCall.stages.map((stg) => (
                                 <div key={stg.stage_number} className="space-y-0.5">
                                   <div className="flex items-center gap-1.5">
-                                    <span className="font-bold text-zinc-900 text-xs">
+                                    <span className="font-bold text-ink-900 text-sm">
                                       Stage {stg.stage_number} ({getStageName(stg.stage_number)}):
                                     </span>
-                                    <span className="text-zinc-600 font-medium text-xs">
+                                    <span className="text-ink-600 font-medium text-sm">
                                       {stg.what_happened}
                                     </span>
                                   </div>
                                   {stg.prospect_words && (
-                                    <p className="italic text-zinc-700 pl-3 border-l border-zinc-200 text-xs">
+                                    <p className="italic text-ink-700 pl-3 border-l border-ink-200 text-sm">
                                       “{stg.prospect_words}”
                                     </p>
                                   )}
@@ -407,7 +406,7 @@ export default function PastCallsScreen({ calls, onRefresh, isLoading, onViewCal
                               ))}
                             </div>
                           ) : (
-                            <div className="italic text-zinc-400 text-xs py-1">Loading stage breakdown...</div>
+                            <div className="italic text-ink-400 text-sm py-1">Loading stages…</div>
                           )}
                         </div>
                       )}

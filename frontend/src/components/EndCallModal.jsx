@@ -52,23 +52,23 @@ export default function EndCallModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-2xs flex items-center justify-center p-4">
-      <div className="bg-white border border-zinc-200 w-full max-w-lg rounded-xl p-6 shadow-xl relative space-y-5 text-zinc-900">
+    <div className="fixed inset-0 z-50 bg-ink-900/50 flex items-center justify-center p-4">
+      <div className="bg-white border border-ink-200 w-full max-w-lg rounded-md p-6 shadow-[0_20px_60px_rgba(19,36,58,.25)] relative space-y-5 text-ink-900">
         
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-zinc-100 pb-3">
+        <div className="flex items-start justify-between border-b border-ink-100 pb-3">
           <div>
-            <h3 className="text-base font-bold text-zinc-900 tracking-tight">
-              {closedResult ? 'Call summary recorded' : 'End call and record outcome'}
+            <h3 className="text-base font-bold text-ink-900">
+              {closedResult ? 'Call saved' : 'End the call'}
             </h3>
-            <p className="text-xs text-zinc-500 mt-0.5">
-              {activeCall?.prospect_name} · {activeCall?.company}
+            <p className="text-sm text-ink-500 mt-0.5">
+              {activeCall?.prospect_name}, {activeCall?.company}
             </p>
           </div>
           {!closedResult && (
             <button
               onClick={onClose}
-              className="text-zinc-400 hover:text-zinc-700 transition p-1"
+              className="text-ink-400 hover:text-ink-700 transition p-1"
             >
               <X className="w-4 h-4" />
             </button>
@@ -78,21 +78,21 @@ export default function EndCallModal({
         {/* Closed Success State */}
         {closedResult ? (
           <div className="space-y-4 py-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-zinc-800">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center">
+            <div className="flex items-center gap-2 text-sm font-semibold text-ink-800">
+              <span className="w-5 h-5 rounded-full bg-signal-soft text-ink-900 flex items-center justify-center">
                 <Check className="w-3.5 h-3.5 stroke-[2.5]" />
               </span>
               <span>
-                Completed at Stage {closedResult.call?.last_stage || currentStageNumber} ({getStageName(closedResult.call?.last_stage || currentStageNumber)})
+                Ended at stage {closedResult.call?.last_stage || currentStageNumber} ({getStageName(closedResult.call?.last_stage || currentStageNumber)})
               </span>
             </div>
 
             {/* Generated Summary Display */}
-            <div className="bg-zinc-50 border border-zinc-200 rounded-lg p-3.5 space-y-1">
-              <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider block">
-                One-Line Summary:
+            <div className="bg-ink-50 border border-ink-200 rounded-lg p-3.5 space-y-1">
+              <span className="text-xs font-bold text-ink-500 block">
+                Summary
               </span>
-              <p className="text-sm text-zinc-900 leading-relaxed font-medium">
+              <p className="text-base text-ink-900 leading-relaxed font-medium">
                 "{closedResult.summary || closedResult.call?.summary}"
               </p>
             </div>
@@ -100,13 +100,13 @@ export default function EndCallModal({
             <div className="flex items-center gap-3 pt-2">
               <button
                 onClick={() => onClose('view_past')}
-                className="flex-1 py-2 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition"
+                className="flex-1 py-2 px-4 rounded-lg bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold transition"
               >
                 View in past calls
               </button>
               <button
                 onClick={() => onClose('new_call')}
-                className="flex-1 py-2 px-4 rounded-lg bg-white hover:bg-zinc-50 text-zinc-800 text-xs font-semibold border border-zinc-300 transition"
+                className="flex-1 py-2 px-4 rounded-lg bg-white hover:bg-ink-50 text-ink-800 text-sm font-semibold border border-ink-300 transition"
               >
                 Start new call
               </button>
@@ -117,16 +117,16 @@ export default function EndCallModal({
           <form onSubmit={handleSubmit} className="space-y-4">
             
             {/* Stage Info */}
-            <div className="flex items-center justify-between text-xs py-1.5 px-3 bg-zinc-50 border border-zinc-200 rounded-lg font-medium text-zinc-600">
-              <span>Terminating stage:</span>
-              <span className="font-bold text-zinc-900">
-                Stage {currentStageNumber} of 8 · {getStageName(currentStageNumber)}
+            <div className="flex items-center justify-between text-sm py-1.5 px-3 bg-ink-50 border border-ink-200 rounded-lg font-medium text-ink-600">
+              <span>Ended at</span>
+              <span className="font-bold text-ink-900">
+                {currentStageNumber}. {getStageName(currentStageNumber)}
               </span>
             </div>
 
             {/* Outcome Selection */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-zinc-700">
+              <label className="text-sm font-bold text-ink-700">
                 Outcome
               </label>
 
@@ -138,15 +138,15 @@ export default function EndCallModal({
                       key={outcome.value}
                       type="button"
                       onClick={() => setSelectedOutcome(outcome.value)}
-                      className={`p-2.5 rounded-lg text-left border transition text-xs flex flex-col justify-between ${
+                      className={`p-2.5 rounded-lg text-left border transition text-sm flex flex-col justify-between ${
                         isSelected
-                          ? 'bg-zinc-900 text-white border-zinc-900 font-semibold'
-                          : 'bg-white hover:bg-zinc-50 border-zinc-200 text-zinc-800'
+                          ? 'bg-ink-900 text-white border-ink-900 font-semibold'
+                          : 'bg-white hover:bg-ink-50 border-ink-200 text-ink-800'
                       }`}
                     >
                       <span className="font-semibold truncate">{outcome.label}</span>
-                      <span className={`text-[10px] line-clamp-1 mt-0.5 font-normal ${
-                        isSelected ? 'text-zinc-300' : 'text-zinc-500'
+                      <span className={`text-xs line-clamp-1 mt-0.5 font-normal ${
+                        isSelected ? 'text-ink-300' : 'text-ink-500'
                       }`}>
                         {outcome.description}
                       </span>
@@ -157,28 +157,28 @@ export default function EndCallModal({
             </div>
 
             {/* Quiet summary notice */}
-            <p className="text-[11px] text-zinc-500 leading-normal">
-              A one-line executive summary will be synthesized automatically from Stage 5 prospect notes and saved to the call record.
+            <p className="text-xs text-ink-500 leading-normal">
+              Saving writes a one-line summary from your stage 5 notes into the call log.
             </p>
 
             {/* Submit Actions */}
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-zinc-100">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-ink-100">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-2 text-xs font-semibold text-zinc-500 hover:text-zinc-800 transition"
+                className="px-3 py-2 text-sm font-semibold text-ink-500 hover:text-ink-800 transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting || !selectedOutcome}
-                className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition flex items-center gap-1.5 disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold transition flex items-center gap-1.5 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>Saving call...</span>
+                    <span>Saving…</span>
                   </>
                 ) : (
                   <span>End call and save</span>

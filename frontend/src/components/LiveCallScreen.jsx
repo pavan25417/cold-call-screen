@@ -284,57 +284,48 @@ export default function LiveCallScreen({
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8 space-y-7 text-zinc-900">
-      
-      {/* Prospect Header */}
-      <div className="border-b border-zinc-200 pb-5">
-        <h2 className="text-xl font-bold tracking-tight text-zinc-900">
-          {activeCall.prospect_name}
-        </h2>
-        <p className="text-xs text-zinc-500 mt-0.5">
-          {activeCall.company} · first call
-        </p>
-      </div>
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-8 text-ink-900">
+      <p className="sm:hidden text-base text-ink-600 -mb-4">
+        <span className="font-semibold text-ink-900">{activeCall.prospect_name}</span>, {activeCall.company}
+      </p>
 
       {/* Stage Number & Title */}
       <div className="space-y-1">
-        <div className="text-xs text-zinc-400 font-medium">
+        <div className="text-base text-ink-500">
           Stage {stageNum} of {stages.length}
         </div>
-        <h3 className="text-2xl font-bold tracking-tight text-zinc-900">
+        <h3 className="text-3xl font-bold text-ink-900">
           {currentStage.name}
         </h3>
-        <p className="text-sm text-zinc-600 leading-relaxed pt-0.5">
+        <p className="text-lg text-ink-700 leading-relaxed pt-1 max-w-[62ch]">
           {currentStage.purpose}
         </p>
       </div>
 
       {/* They may say (Clickable Quotes) */}
       <div className="space-y-2">
-        <div className="text-xs font-semibold text-zinc-900">
+        <div className="text-lg font-semibold text-ink-900">
           They may say
         </div>
         <div className="space-y-1.5">
           {currentStage.they_may_say.map((quote, idx) => (
-            <div
+            <button
               key={idx}
+              type="button"
               onClick={() => handleQuoteClick(quote)}
-              className="text-sm text-zinc-600 hover:text-zinc-900 cursor-pointer transition select-none flex items-start gap-1.5 group"
-              title="Click to copy into notes"
+              className="block w-full text-left text-lg text-ink-700 hover:text-ink-900 hover:bg-ink-50 border-l-4 border-ink-200 hover:border-ink-900 pl-3 py-1"
             >
-              <span className="text-zinc-300 group-hover:text-zinc-500 font-serif leading-none mt-0.5">“</span>
-              <span className="italic leading-snug">{quote.replace(/^["'“]|["'”]$/g, '')}</span>
-              <span className="text-zinc-300 group-hover:text-zinc-500 font-serif leading-none mt-0.5">”</span>
-            </div>
+              “{quote.replace(/^["'“]|["'”]$/g, '')}”
+            </button>
           ))}
         </div>
       </div>
 
       {/* What happened (4 Options with Relative Quick Text) */}
       <div className="space-y-2">
-        <div className="text-xs font-semibold text-zinc-900 flex items-center justify-between">
+        <div className="text-lg font-semibold text-ink-900 flex items-baseline justify-between">
           <span>What happened</span>
-          <span className="text-[11px] text-zinc-400 font-normal">tap option to auto-fill relative prospect words</span>
+          <span className="text-sm text-ink-500 font-normal">Press 1 to 4, or tap</span>
         </div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -347,29 +338,21 @@ export default function LiveCallScreen({
                 key={idx}
                 type="button"
                 onClick={() => handleSelectOutcome(option)}
-                className={`p-3 rounded-lg text-left transition border flex flex-col justify-between ${
+                aria-pressed={isSelected}
+                className={`p-3 rounded-md text-left border-2 flex flex-col ${
                   isSelected
-                    ? 'bg-zinc-900 text-white border-zinc-900 shadow-2xs'
-                    : 'bg-white text-zinc-800 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50'
+                    ? 'bg-signal-soft border-ink-900 text-ink-900'
+                    : 'bg-white text-ink-800 border-ink-200 hover:border-ink-400'
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-xs">
-                    <span className={`font-mono mr-1.5 ${isSelected ? 'text-zinc-400' : 'text-zinc-400'}`}>
-                      {idx + 1}.
-                    </span>
-                    {option}
-                  </span>
-                  {isSelected && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                  )}
-                </div>
+                <span className="font-semibold text-base flex gap-2">
+                  <kbd className={`font-sans text-sm w-6 h-6 shrink-0 rounded flex items-center justify-center ${
+                    isSelected ? 'bg-ink-900 text-white' : 'bg-ink-100 text-ink-600'
+                  }`}>{idx + 1}</kbd>
+                  {option}
+                </span>
                 {relText && (
-                  <p className={`text-[11px] italic mt-1 line-clamp-2 ${
-                    isSelected ? 'text-zinc-300' : 'text-zinc-500'
-                  }`}>
-                    “{relText}”
-                  </p>
+                  <span className="text-sm text-ink-600 mt-1 line-clamp-2 pl-8">“{relText}”</span>
                 )}
               </button>
             );
@@ -379,11 +362,11 @@ export default function LiveCallScreen({
 
       {/* Their words (with Voice Transcription & Audio Wave) */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs">
-          <label className="font-semibold text-zinc-900 flex items-center gap-1.5">
+        <div className="flex items-center justify-between text-base">
+          <label htmlFor="their-words" className="text-lg font-semibold text-ink-900 flex items-center gap-1.5">
             <span>Their words</span>
             {stageNum === 5 && (
-              <span className="text-[10px] text-zinc-500 font-normal uppercase tracking-wider">
+              <span className="text-xs text-ink-500 font-normal">
                 (verbatim notes)
               </span>
             )}
@@ -394,19 +377,19 @@ export default function LiveCallScreen({
             {isListening && (
               /* Real-time Voice Decibel Waveform */
               <div 
-                className="flex items-center gap-0.5 h-5 px-2 bg-rose-50 border border-rose-200 rounded-md"
+                className="flex items-center gap-0.5 h-5 px-2 bg-red-50 border border-red-200 rounded-md"
                 title={`Mic input active: volume ${audioLevel}%`}
               >
                 <div 
-                  className="w-1 bg-rose-500 rounded-full transition-all duration-75" 
+                  className="w-1 bg-red-500 rounded-full transition-all duration-75" 
                   style={{ height: `${Math.max(4, Math.round((audioLevel / 100) * 16))}px` }} 
                 />
                 <div 
-                  className="w-1 bg-rose-600 rounded-full transition-all duration-75" 
+                  className="w-1 bg-red-600 rounded-full transition-all duration-75" 
                   style={{ height: `${Math.max(6, Math.round((audioLevel / 100) * 20))}px` }} 
                 />
                 <div 
-                  className="w-1 bg-rose-500 rounded-full transition-all duration-75" 
+                  className="w-1 bg-red-500 rounded-full transition-all duration-75" 
                   style={{ height: `${Math.max(4, Math.round((audioLevel / 100) * 14))}px` }} 
                 />
               </div>
@@ -415,22 +398,22 @@ export default function LiveCallScreen({
             <button
               type="button"
               onClick={toggleVoice}
-              className={`text-xs px-2.5 py-1 rounded-md transition flex items-center gap-1.5 font-medium border ${
+              className={`text-sm px-2.5 py-1 rounded-md transition flex items-center gap-1.5 font-medium border ${
                 isListening
-                  ? 'bg-rose-600 border-rose-600 text-white font-semibold shadow-xs'
-                  : 'bg-white border-zinc-200 text-zinc-700 hover:text-zinc-900 hover:border-zinc-300'
+                  ? 'bg-red-600 border-red-600 text-white font-semibold shadow-xs'
+                  : 'bg-white border-ink-200 text-ink-700 hover:text-ink-900 hover:border-ink-300'
               }`}
               title="Click or press Spacebar to toggle microphone transcription"
             >
               {isListening ? (
                 <>
                   <MicOff className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span className="text-[11px]">Stop Recording [Space]</span>
+                  <span className="text-sm">Stop (Space)</span>
                 </>
               ) : (
                 <>
-                  <Mic className="w-3.5 h-3.5 text-zinc-500" />
-                  <span className="text-[11px]">Transcribe [Space]</span>
+                  <Mic className="w-3.5 h-3.5 text-ink-500" />
+                  <span className="text-sm">Transcribe (Space)</span>
                 </>
               )}
             </button>
@@ -439,12 +422,12 @@ export default function LiveCallScreen({
 
         {/* Live Transcribing State Notice */}
         {isListening && (
-          <div className="text-[11px] text-rose-700 font-medium flex items-center justify-between bg-rose-50/60 border border-rose-200/80 px-2.5 py-1 rounded-md">
+          <div className="text-xs text-red-700 font-medium flex items-center justify-between bg-red-50/60 border border-red-200/80 px-2.5 py-1 rounded-md">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-rose-600 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
               <span>Listening to customer... Speak into your microphone.</span>
             </span>
-            <span className="text-[10px] text-zinc-500 font-mono">
+            <span className="text-xs text-ink-500">
               {audioLevel > 5 ? 'Mic audio detected' : 'Waiting for voice...'}
             </span>
           </div>
@@ -452,83 +435,66 @@ export default function LiveCallScreen({
 
         {/* Error notice if microphone blocked */}
         {voiceError && (
-          <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 p-2.5 rounded-lg space-y-1">
+          <div className="text-xs text-ink-900 bg-signal-soft border border-signal p-2.5 rounded-lg space-y-1">
             <div className="flex items-start gap-1.5">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-600" />
+              <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-ink-700" />
               <span className="font-medium">{voiceError}</span>
             </div>
-            <p className="text-[10px] text-zinc-500 pl-5">
+            <p className="text-xs text-ink-500 pl-5">
               Tip: You can also click any quote in "They may say" or "Quick fill" below to populate instantly.
             </p>
           </div>
         )}
 
         <textarea
+          id="their-words"
           ref={textareaRef}
           value={prospectWords}
           onChange={(e) => setProspectWords(e.target.value)}
           placeholder={
             isListening
               ? "Listening... spoken words will appear here"
-              : currentStage.placeholder || "Type what the prospect said, or tap an outcome above to populate"
+              : currentStage.placeholder || "What they said, in their words"
           }
           rows={3}
-          className={`w-full bg-white border rounded-lg px-3 py-2 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none transition font-sans ${
+          className={`w-full bg-white border-2 rounded-md px-3 py-2 text-lg text-ink-900 placeholder-ink-400 focus:outline-none transition font-sans ${
             isListening
-              ? 'border-rose-400 ring-1 ring-rose-400 bg-rose-50/10'
-              : 'border-zinc-300 focus:border-zinc-900'
+              ? 'border-red-400 ring-1 ring-red-400 bg-red-50/10'
+              : 'border-ink-300 focus:border-ink-900'
           }`}
         />
 
-        {/* Quick Quote chips helper */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-          <span className="text-[10px] text-zinc-400 font-medium mr-1">Quick fill:</span>
-          {currentStage.they_may_say.map((quote, idx) => {
-            const clean = quote.replace(/^["'“]|["'”]$/g, '');
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => handleQuoteClick(quote)}
-                className="text-[10px] text-zinc-500 hover:text-zinc-800 bg-zinc-100 hover:bg-zinc-200/80 px-2 py-0.5 rounded transition truncate max-w-[200px]"
-                title={clean}
-              >
-                {clean}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
       {/* Action Footer */}
-      <div className="flex items-center justify-between pt-4 border-t border-zinc-200">
+      <div className="flex items-center justify-between pt-4 border-t border-ink-200">
         <div>
           {stageNum > 1 && (
             <button
               onClick={onPrevStage}
-              className="text-xs text-zinc-500 hover:text-zinc-800 font-medium transition"
+              className="text-sm text-ink-500 hover:text-ink-800 font-medium transition"
             >
-              ← Back
+              Back to {stages.find((x) => x.stage_number === stageNum - 1)?.name}
             </button>
           )}
         </div>
 
         <div className="flex items-center gap-2.5">
           <button
-            onClick={() => onEndCall(stageNum, selectedOutcome, prospectWords)}
-            className="px-3.5 py-2 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition"
+            onClick={() => onEndCall({ currentStageNumber: stageNum, currentOutcome: selectedOutcome, currentWords: prospectWords })}
+            className="px-4 py-3 text-base font-semibold text-red-700 hover:bg-red-50 rounded-md"
           >
             End call
           </button>
 
           <button
             onClick={handleNext}
-            className="px-5 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg transition shadow-2xs"
+            className="px-6 py-3 bg-ink-900 hover:bg-ink-800 text-white text-base font-semibold rounded-md"
           >
             {stageNum === 8 ? (
               'Complete call'
             ) : (
-              <span>Next: {nextStage?.name || `Stage ${stageNum + 1}`} →</span>
+              <span>Next: {nextStage?.name || `Stage ${stageNum + 1}`}</span>
             )}
           </button>
         </div>
